@@ -55,8 +55,6 @@ class BankUnderwritingEngine:
             failures.append("Recent defaults > 0 in last 12-24 months")
         if self.app.past_settlements:
             failures.append("Past loans marked as Settled/Written-off")
-        if self.app.credit_score < 650:
-            failures.append(f"Credit Score ({self.app.credit_score}) is below 650")
         if self.app.monthly_income < 15000:
             failures.append("Monthly income is below ₹15,000 threshold")
         if self.app.current_employer_tenure_months < 6:

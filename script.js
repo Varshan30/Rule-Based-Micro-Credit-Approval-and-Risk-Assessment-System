@@ -1,361 +1,219 @@
-const hero = document.getElementById("hero");
-const spotlight = document.getElementById("heroSpotlight");
-const form = document.getElementById("creditForm");
-const dtiValue = document.getElementById("dtiValue");
-const scoreValue = document.getElementById("scoreValue");
-const riskValue = document.getElementById("riskValue");
-const scoreDecision = document.getElementById("scoreDecision");
-const finalDecision = document.getElementById("finalDecision");
-const reasonList = document.getElementById("reasonList");
-const formAlert = document.getElementById("formAlert");
+// Wait for the HTML to fully load before attaching the script
+document.addEventListener("DOMContentLoaded", () => {
+  const hero = document.getElementById("hero");
+  const spotlight = document.getElementById("heroSpotlight");
+  const form = document.getElementById("creditForm");
 
-if (hero && spotlight) {
-  hero.addEventListener("mousemove", (event) => {
-    const rect = hero.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    spotlight.style.setProperty("--mx", `${x}px`);
-    spotlight.style.setProperty("--my", `${y}px`);
-  });
-}
+  // Output Elements
+  const scoreValue = document.getElementById("scoreValue");
+  const interestRateValue = document.getElementById("interestRateValue");
+  const proposedEmiValue = document.getElementById("proposedEmiValue");
+  const totalMonthlyDebtValue = document.getElementById("totalMonthlyDebtValue");
+  const dtiValue = document.getElementById("dtiValue");
+  const capacityTierValue = document.getElementById("capacityTierValue");
+  const finalDecision = document.getElementById("finalDecision");
+  const knockoutList = document.getElementById("knockoutList");
+  const reasonList = document.getElementById("reasonList");
 
-const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
-
-const setFieldState = (name, status, message) => {
-  if (!form) return;
-  const input = form.querySelector(`[name="${name}"]`);
-  if (!input) return;
-  const label = input.closest("label");
-  const help = label ? label.querySelector(`[data-field="${name}"]`) : null;
-
-  if (label) {
-    label.classList.remove("field-error", "field-success");
-    if (status === "error") label.classList.add("field-error");
-    if (status === "success") label.classList.add("field-success");
+  // Hero Spotlight Effect
+  if (hero && spotlight) {
+    hero.addEventListener("mousemove", (event) => {
+      const rect = hero.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      spotlight.style.setProperty("--mx", `${x}px`);
+      spotlight.style.setProperty("--my", `${y}px`);
+    });
   }
 
-  if (help) {
-    help.textContent = message || "";
-  }
-};
+  // Math Helpers
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
-const updateFormAlert = (messages) => {
-  if (!formAlert) return;
-  if (!form) {
-    formAlert.textContent = "";
-    return;
-  }
-  if (messages.length === 0) {
-    formAlert.classList.remove("error");
-    formAlert.classList.add("ok");
-    formAlert.textContent = "All inputs look good. Ready to calculate.";
-    return;
-  }
+  const calculateEMI = (principal, annualRate, months) => {
+    const r = (annualRate / 12) / 100;
+    if (r === 0) return principal / months;
+    return (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+  };
 
-  formAlert.classList.remove("ok");
-  formAlert.classList.add("error");
-  formAlert.textContent = messages[0];
-};
+  // Form Submission Logic
+  if (form) {
+    form.addEventListener("submit", (event) => {
+      // 1. STOP THE PAGE FROM REFRESHING
+      event.preventDefault();
 
-const validateEligibility = () => {
-  if (!form) return;
-  const data = new FormData(form);
-  const income = Number(data.get("income"));
-  const expenses = Number(data.get("expenses"));
-  const existingLoans = Number(data.get("existingLoans"));
-  const creditHistory = Number(data.get("creditHistory"));
-  const defaults = Number(data.get("defaults"));
-  const employment = data.get("employment");
-  const emi = Number(data.get("emi"));
-  const age = Number(data.get("age"));
-  const incomeProof = data.get("incomeProof") === "on";
+      try {
+        const data = new FormData(form);
 
-  const messages = [];
-  const dti = income > 0 ? (expenses / income) * 100 : 0;
-  const remainingIncome = income - expenses;
+        // Parse Inputs
+        const monthlyIncome = Number(data.get("monthly_income"));
+        const existingEmis = Number(data.get("existing_emis"));
+        const currentEmployerTenure = Number(data.get("current_employer_tenure_months"));
+        const recentDefaults = Number(data.get("recent_defaults"));
+        const bouncedPayments = Number(data.get("bounced_payments_6m"));
+        const pastSettlements = data.get("past_settlements") === "on";
+        const loanAmount = Number(data.get("loan_amount"));
+        const tenureMonths = Number(data.get("tenure_months"));
 
-  if (income >= 15000) {
-    setFieldState("income", "success", "Meets minimum income.");
-  } else {
-    setFieldState("income", "error", "Income must be at least Rs 15000.");
-    messages.push("Income below Rs 15000.");
-  }
+        // STEP 1: CALCULATE PROPRIETARY CREDIT SCORE
+        let generatedScore = 600; // Starting baseline
 
-  if (income === 0 && expenses > 0) {
-    setFieldState("expenses", "error", "Expenses cannot exceed income when income is 0.");
-    messages.push("Expenses exceed income.");
-  } else {
-    setFieldState("expenses", "success", `DTI: ${dti.toFixed(1)}%`);
-  }
+        if (monthlyIncome >= 25000) generatedScore += 50;
+        else if (monthlyIncome >= 15000) generatedScore += 20;
+        else generatedScore -= 50;
 
-  if (dti <= 45) {
-    setFieldState("expenses", "success", `DTI: ${dti.toFixed(1)}% (OK)`);
-  } else if (income > 0) {
-    setFieldState("expenses", "error", `DTI: ${dti.toFixed(1)}% (too high)`);
-    messages.push("DTI exceeds 45%.");
-  }
+        if (currentEmployerTenure >= 12) generatedScore += 40;
+        else if (currentEmployerTenure < 6) generatedScore -= 40;
 
-  if (existingLoans <= 2) {
-    setFieldState("existingLoans", "success", "Within limit (<= 2).");
-  } else {
-    setFieldState("existingLoans", "error", "Too many existing loans.");
-    messages.push("Existing loans > 2.");
-  }
+        if (recentDefaults === 0) generatedScore += 100;
+        else generatedScore -= 150;
 
-  if (defaults === 0) {
-    setFieldState("defaults", "success", "No defaults found.");
-  } else {
-    setFieldState("defaults", "error", "Defaults must be 0.");
-    messages.push("Defaults found.");
-  }
+        if (bouncedPayments === 0) generatedScore += 40;
+        else generatedScore -= 60;
 
-  if (creditHistory >= 6) {
-    setFieldState("creditHistory", "success", "Credit history >= 6 months.");
-  } else {
-    setFieldState("creditHistory", "error", "Credit history must be >= 6 months.");
-    messages.push("Credit history below 6 months.");
-  }
+        if (pastSettlements) generatedScore -= 100;
+        else generatedScore += 30;
 
-  if (employment === "employed") {
-    setFieldState("employment", "success", "Employment verified.");
-  } else {
-    setFieldState("employment", "error", "Applicant is unemployed.");
-    messages.push("Unemployed applicant.");
-  }
+        const finalCreditScore = clamp(generatedScore, 300, 900);
 
-  if (remainingIncome >= emi) {
-    setFieldState("emi", "success", "EMI affordable.");
-  } else {
-    setFieldState("emi", "error", "EMI exceeds remaining income.");
-    messages.push("EMI not affordable.");
-  }
+        // STEP 2: ASSIGN INTEREST RATE BASED ON RISK
+        let assignedInterestRate = 18.0;
+        if (finalCreditScore >= 750) assignedInterestRate = 10.5;
+        else if (finalCreditScore >= 700) assignedInterestRate = 12.0;
+        else if (finalCreditScore >= 650) assignedInterestRate = 14.5;
 
-  if (age >= 21 && age <= 60) {
-    setFieldState("age", "success", "Age within 21-60.");
-  } else {
-    setFieldState("age", "error", "Age must be between 21 and 60.");
-    messages.push("Age outside 21-60.");
-  }
+        // STEP 3: RUN THE UNDERWRITING MATH
+        const proposedEmi = calculateEMI(loanAmount, assignedInterestRate, tenureMonths);
+        const totalMonthlyObligations = proposedEmi + existingEmis;
+        const dti = monthlyIncome > 0 ? (totalMonthlyObligations / monthlyIncome) * 100 : 100;
 
-  if (!incomeProof) {
-    messages.push("Income proof missing.");
-  }
+        // STEP 4: PHASE 1 KNOCKOUT RULES
+        const knockoutFailures = [];
+        if (recentDefaults > 0) knockoutFailures.push("Recent defaults > 0 in last 12-24 months");
+        if (pastSettlements) knockoutFailures.push("Past loans marked as Settled/Written-off");
+        if (finalCreditScore < 650) knockoutFailures.push(`Calculated Score (${finalCreditScore}) is below 650`);
+        if (monthlyIncome < 15000) knockoutFailures.push("Monthly income is below ₹15,000 threshold");
+        if (currentEmployerTenure < 6) knockoutFailures.push("Job stability is under 6 months");
+        if (bouncedPayments > 1) knockoutFailures.push("More than 1 bounced payment in last 6 months");
 
-  updateFormAlert(messages);
-};
+        // STEP 5 & 6: CAPACITY TIER AND FINAL DECISION LOGIC
+        let capacityTier = "-";
+        let status = "";
+        let reason = "";
 
-const computeScoreDecision = (score) => {
-  if (score >= 750) return "Approve";
-  if (score >= 650) return "Conditional Approve";
-  if (score >= 500) return "High Risk";
-  return "Reject";
-};
+        if (knockoutFailures.length > 0) {
+          // If they failed knockouts, auto-reject
+          status = "Auto-Reject";
+          // SUPER UPGRADE: Print the exact rule they failed so you don't have to guess!
+          reason = knockoutFailures[0];
+        } else {
+          // Only calculate capacity tier if they passed the knockouts
+          if (dti < 35) capacityTier = "Prime Approval";
+          else if (dti <= 45) capacityTier = "Standard Approval";
+          else if (dti <= 50) capacityTier = "Borderline Approval";
+          else capacityTier = "Extreme Risk";
 
-if (form) {
-  validateEligibility();
-  form.addEventListener("input", validateEligibility);
-  form.addEventListener("change", validateEligibility);
-  form.addEventListener("submit", (event) => {
-  event.preventDefault();
+          if (dti > 50) {
+            status = "Reject / Manual Review";
+            reason = "DTI exceeds 50% capacity limit";
+            capacityTier = "-";
+          } else {
+            status = "Approved";
+            reason = capacityTier;
+          }
+        }
 
-  const data = new FormData(form);
-  const income = Number(data.get("income"));
-  const expenses = Number(data.get("expenses"));
-  const existingLoans = Number(data.get("existingLoans"));
-  const creditHistory = Number(data.get("creditHistory"));
-  const defaults = Number(data.get("defaults"));
-  const employment = data.get("employment");
-  const emi = Number(data.get("emi"));
-  const age = Number(data.get("age"));
-  const incomeProof = data.get("incomeProof") === "on";
+        // STEP 7: UPDATE UI DASHBOARD (Safely)
+        if (scoreValue) scoreValue.textContent = finalCreditScore;
+        if (interestRateValue) interestRateValue.textContent = `${assignedInterestRate}%`;
+        if (proposedEmiValue) proposedEmiValue.textContent = `₹${proposedEmi.toFixed(2)}`;
+        if (totalMonthlyDebtValue) totalMonthlyDebtValue.textContent = `₹${totalMonthlyObligations.toFixed(2)}`;
+        if (dtiValue) dtiValue.textContent = `${dti.toFixed(1)}%`;
+        if (capacityTierValue) capacityTierValue.textContent = capacityTier; // Will be "-" if rejected
 
-  const dti = income === 0 ? 100 : (expenses / income) * 100;
-  const remainingIncome = income - expenses;
-  const savings = remainingIncome;
+        if (finalDecision) {
+          finalDecision.textContent = status;
+          finalDecision.style.color = status === "Approved" ? "#166534" : "#b91c1c";
+        }
 
-  let score = 650;
-  const reasons = [];
-  let minorIssues = 0;
-  let majorIssues = 0;
+        if (knockoutList) {
+          knockoutList.innerHTML = "";
+          if (knockoutFailures.length === 0) {
+            knockoutList.innerHTML = "<li>✅ Passed all knockout rules</li>";
+          } else {
+            knockoutFailures.forEach(fail => {
+              const li = document.createElement("li");
+              li.textContent = `❌ ${fail}`;
+              knockoutList.appendChild(li);
+            });
+          }
+        }
 
-  if (income >= 15000) {
-    score += 50;
-  } else {
-    score -= 80;
-    reasons.push("Income below Rs 15000");
-    majorIssues += 1;
+        if (reasonList) {
+          reasonList.innerHTML = `<li>${reason}</li>`;
+        }
+
+        // Scroll smoothly to results
+        const outputSection = document.getElementById("output");
+        if (outputSection) outputSection.scrollIntoView({ behavior: 'smooth' });
+
+      } catch (error) {
+        console.error("The script crashed during calculation:", error);
+      }
+    });
   }
 
-  if (dti <= 45) {
-    score += 40;
-  } else {
-    score -= 60;
-    reasons.push("DTI exceeds 45%");
-    majorIssues += 1;
-  }
+  // Visual Effects (Ripple)
+  const attachRipple = (button) => {
+    button.addEventListener("click", (event) => {
+      const rect = button.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 2;
+      const x = event.clientX - rect.left - size / 2;
+      const y = event.clientY - rect.top - size / 2;
 
-  if (defaults === 0) {
-    score += 50;
-  } else {
-    score -= 100;
-    reasons.push("Previous defaults found");
-    majorIssues += 1;
-  }
+      const ripple = document.createElement("span");
+      ripple.className = "ripple-js";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      ripple.style.setProperty("--ripple-duration", "600ms");
 
-  if (creditHistory >= 6) {
-    score += 30;
-  } else {
-    score -= 40;
-    reasons.push("Credit history below 6 months");
-    majorIssues += 1;
-  }
+      button.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove());
+    });
+  };
 
-  if (existingLoans <= 2) {
-    score += 20;
-  } else {
-    score -= 30;
-    reasons.push("Too many existing loans");
-    minorIssues += 1;
-  }
+  document.querySelectorAll(".ripple-button").forEach(attachRipple);
 
-  if (savings >= 10000) {
-    score += 20;
-  } else {
-    score -= 20;
-    reasons.push("Savings below Rs 10000");
-    minorIssues += 1;
-  }
+  // Theme Toggling (Dark/Light Mode)
+  const root = document.documentElement;
+  const themeToggle = document.getElementById("themeToggle");
 
-  if (employment === "employed") {
-    score += 20;
-  } else {
-    score -= 20;
-    reasons.push("Applicant is unemployed");
-    minorIssues += 1;
-  }
-
-  if (remainingIncome >= emi) {
-    score += 20;
-  } else {
-    score -= 40;
-    reasons.push("EMI not affordable from remaining income");
-    majorIssues += 1;
-  }
-
-  if (age >= 21 && age <= 60) {
-    score += 10;
-  } else {
-    score -= 40;
-    reasons.push("Age outside 21-60 range");
-    majorIssues += 1;
-  }
-
-  if (!incomeProof) {
-    score = 300;
-    reasons.push("Missing income proof");
-    majorIssues += 1;
-  }
-
-  score = clamp(score, 300, 900);
-
-  const scoreDecisionText = computeScoreDecision(score);
-
-  const coreRulesPass =
-    income >= 15000 &&
-    dti <= 45 &&
-    defaults === 0 &&
-    creditHistory >= 6 &&
-    existingLoans <= 2;
-
-  let riskCategory = "Medium Risk";
-  if (majorIssues === 0 && minorIssues === 0) {
-    riskCategory = "Low Risk";
-  } else if (majorIssues > 0) {
-    riskCategory = "High Risk";
-  }
-
-  let finalDecisionText = "Reject";
-  if (!incomeProof) {
-    finalDecisionText = "Reject";
-  } else if (coreRulesPass && majorIssues === 0) {
-    finalDecisionText = "Approve";
-  } else if (majorIssues === 0) {
-    finalDecisionText = "Medium Risk";
-  }
-
-  dtiValue.textContent = `${dti.toFixed(1)}%`;
-  scoreValue.textContent = score.toString();
-  riskValue.textContent = riskCategory;
-  scoreDecision.textContent = scoreDecisionText;
-  finalDecision.textContent = finalDecisionText;
-
-    reasonList.innerHTML = "";
-    if (reasons.length === 0) {
-      const item = document.createElement("li");
-      item.textContent = "All rules satisfied";
-      reasonList.appendChild(item);
+  const setTheme = (mode) => {
+    if (mode === "dark") {
+      root.classList.add("dark");
     } else {
-      reasons.forEach((reason) => {
-        const item = document.createElement("li");
-        item.textContent = reason;
-        reasonList.appendChild(item);
-      });
+      root.classList.remove("dark");
     }
-  });
-}
+    if (themeToggle) {
+      const label = mode === "dark" ? "Dark" : "Light";
+      themeToggle.setAttribute("data-mode", label);
+    }
+  };
 
-const attachRipple = (button) => {
-  button.addEventListener("click", (event) => {
-    const rect = button.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height) * 2;
-    const x = event.clientX - rect.left - size / 2;
-    const y = event.clientY - rect.top - size / 2;
-
-    const ripple = document.createElement("span");
-    ripple.className = "ripple-js";
-    ripple.style.width = `${size}px`;
-    ripple.style.height = `${size}px`;
-    ripple.style.left = `${x}px`;
-    ripple.style.top = `${y}px`;
-    ripple.style.setProperty("--ripple-duration", "600ms");
-
-    button.appendChild(ripple);
-    ripple.addEventListener("animationend", () => ripple.remove());
-  });
-};
-
-document.querySelectorAll(".ripple-button").forEach((button) => {
-  attachRipple(button);
-});
-
-const root = document.documentElement;
-const themeToggle = document.getElementById("themeToggle");
-
-const setTheme = (mode) => {
-  if (mode === "dark") {
-    root.classList.add("dark");
+  const storedTheme = localStorage.getItem("theme");
+  if (storedTheme) {
+    setTheme(storedTheme);
   } else {
-    root.classList.remove("dark");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setTheme(prefersDark ? "dark" : "light");
   }
 
   if (themeToggle) {
-    const label = mode === "dark" ? "Dark" : "Light";
-    themeToggle.setAttribute("data-mode", label);
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = root.classList.contains("dark") ? "light" : "dark";
+      localStorage.setItem("theme", nextTheme);
+      setTheme(nextTheme);
+    });
   }
-};
-
-const storedTheme = localStorage.getItem("theme");
-if (storedTheme) {
-  setTheme(storedTheme);
-} else {
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  setTheme(prefersDark ? "dark" : "light");
-}
-
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const nextTheme = root.classList.contains("dark") ? "light" : "dark";
-    localStorage.setItem("theme", nextTheme);
-    setTheme(nextTheme);
-  });
-}
+});

@@ -34,8 +34,8 @@
           <div class="x-card-inner">
             <div class="x-card-body">
               <h3>User Input Module</h3>
-              <p>Capture income, expenses, defaults, loans, and EMI in one flow.</p>
-              <p>Normalize every applicant profile for consistent evaluation.</p>
+              <p>Capture income, credit score, job tenure, defaults, bounced payments, and loan terms.</p>
+              <p>Normalize every applicant profile for consistent two-phase evaluation.</p>
             </div>
             <div class="x-card-media">
               <img
@@ -49,9 +49,9 @@
         <article class="x-card">
           <div class="x-card-inner">
             <div class="x-card-body">
-              <h3>DTI Calculation</h3>
-              <p>DTI = (Monthly Expenses / Monthly Income) x 100.</p>
-              <p>Lower DTI means stronger repayment capacity.</p>
+              <h3>EMI & DTI Calculation</h3>
+              <p>Compute standard amortization EMI: P × r × (1+r)^n / ((1+r)^n - 1).</p>
+              <p>DTI = (Total Obligations / Income) × 100; determines approval tier.</p>
             </div>
             <div class="x-card-media">
               <img
@@ -65,9 +65,9 @@
         <article class="x-card">
           <div class="x-card-inner">
             <div class="x-card-body">
-              <h3>Risk Classification</h3>
-              <p>Label applicants as Low, Medium, or High Risk in real time.</p>
-              <p>Explainability surfaces the exact rule triggers.</p>
+              <h3>Knockout Rules (Phase 1)</h3>
+              <p>Hard boundaries: credit score >= 650, income >= ₹15K, no recent defaults.</p>
+              <p>Job tenure >= 6 months, <= 1 bounced payment in 6 months. Auto-reject if any fails.</p>
             </div>
             <div class="x-card-media">
               <img
@@ -81,9 +81,9 @@
         <article class="x-card">
           <div class="x-card-inner">
             <div class="x-card-body">
-              <h3>Explainability</h3>
-              <p>Every approval or rejection comes with traceable reasons.</p>
-              <p>Compliance teams can review rule outcomes instantly.</p>
+              <h3>Capacity Assessment (Phase 2)</h3>
+              <p>Assign approval tier based on DTI: Prime (< 35%), Standard (35-45%), Borderline (45-50%), Reject (> 50%).</p>
+              <p>Interest rates adjust based on capacity tier.</p>
             </div>
             <div class="x-card-media">
               <img
@@ -97,9 +97,9 @@
         <article class="x-card">
           <div class="x-card-inner">
             <div class="x-card-body">
-              <h3>Credit Score Engine</h3>
-              <p>Score applicants on a 300-900 scale based on key factors.</p>
-              <p>Highlights strong repayment capacity with higher scores.</p>
+              <h3>Credit Score Integration</h3>
+              <p>Use CIBIL/credit score (300-900 scale) as a knockout criterion (min 650).</p>
+              <p>Higher scores unlock better interest rates in capacity tiers.</p>
             </div>
             <div class="x-card-media">
               <img
@@ -113,9 +113,9 @@
         <article class="x-card">
           <div class="x-card-inner">
             <div class="x-card-body">
-              <h3>Fraud Guard</h3>
-              <p>Reject instantly when income proof is missing or inconsistent.</p>
-              <p>Stops risky applications before they enter the pipeline.</p>
+              <h3>Settlement & Default Guard</h3>
+              <p>Reject if past loans marked as settled/written-off or recent defaults > 0.</p>
+              <p>Track bounced payments: allow max 1 in last 6 months.</p>
             </div>
             <div class="x-card-media">
               <img
@@ -145,9 +145,9 @@
         <article class="x-card">
           <div class="x-card-inner">
             <div class="x-card-body">
-              <h3>EMI Affordability</h3>
-              <p>Check if remaining income can cover EMI safely.</p>
-              <p>Prevents approvals with repayment stress.</p>
+              <h3>Income Target Analysis</h3>
+              <p>Calculate minimum required income (50% DTI) and ideal income (35% DTI).</p>
+              <p>Show applicants affordability runway and borrowing headroom.</p>
             </div>
             <div class="x-card-media">
               <img
@@ -161,9 +161,9 @@
         <article class="x-card">
           <div class="x-card-inner">
             <div class="x-card-body">
-              <h3>Employment Stability</h3>
-              <p>Confirm employment status before issuing decisions.</p>
-              <p>Flags high-risk applicants early.</p>
+              <h3>Job Tenure Verification</h3>
+              <p>Verify current employer tenure >= 6 months (knockout criterion).</p>
+              <p>Prevents approvals for applicants with unstable employment.</p>
             </div>
             <div class="x-card-media">
               <img

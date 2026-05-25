@@ -45,115 +45,115 @@
 
       <section class="rule-grid">
         <article class="rule-card">
+          <h3>Recent Defaults</h3>
+          <p>No defaults in last 12-24 months (must be = 0).</p>
+        </article>
+        <article class="rule-card">
+          <h3>Past Settlements</h3>
+          <p>No past loans marked as settled/written-off.</p>
+        </article>
+        <article class="rule-card">
+          <h3>Credit Score</h3>
+          <p>Credit score must be >= 650.</p>
+        </article>
+        <article class="rule-card">
           <h3>Minimum Income</h3>
-          <p>Income >= Rs 15000 per month.</p>
+          <p>Monthly income >= Rs 15,000.</p>
         </article>
         <article class="rule-card">
-          <h3>DTI Rule</h3>
-          <p>DTI <= 45% to ensure affordability.</p>
+          <h3>Job Stability</h3>
+          <p>Current employer tenure >= 6 months.</p>
         </article>
         <article class="rule-card">
-          <h3>Existing Loans</h3>
-          <p>Existing loans <= 2.</p>
+          <h3>Bounced Payments</h3>
+          <p>Max 1 bounced payment in last 6 months.</p>
         </article>
         <article class="rule-card">
-          <h3>Default History</h3>
-          <p>Defaults == 0.</p>
+          <h3>DTI < 35%</h3>
+          <p>Prime Approval (Best Interest Rates).</p>
         </article>
         <article class="rule-card">
-          <h3>Credit History</h3>
-          <p>Credit history >= 6 months.</p>
+          <h3>DTI 35-45%</h3>
+          <p>Standard Approval with normal rates.</p>
         </article>
         <article class="rule-card">
-          <h3>Savings Rule</h3>
-          <p>Savings = Income - Expenses.</p>
+          <h3>DTI 45-50%</h3>
+          <p>Borderline Approval (Higher Interest).</p>
         </article>
         <article class="rule-card">
-          <h3>Employment Status</h3>
-          <p>Applicant must be employed.</p>
-        </article>
-        <article class="rule-card">
-          <h3>EMI Affordability</h3>
-          <p>Remaining income >= EMI.</p>
-        </article>
-        <article class="rule-card">
-          <h3>Age Rule</h3>
-          <p>Age between 21 and 60.</p>
-        </article>
-        <article class="rule-card">
-          <h3>Credit Score Rule</h3>
-          <p>Score >= 750 = Approve.</p>
+          <h3>DTI > 50%</h3>
+          <p>Extreme Risk - Reject (unless strong factors).</p>
         </article>
       </section>
 
       <section class="formula-grid">
         <div class="formula-card">
-          <h3>DTI Formula</h3>
-          <p>DTI = (Monthly Expenses / Monthly Income) x 100</p>
+          <h3>EMI Calculation</h3>
+          <p>EMI = P × r × (1+r)^n / ((1+r)^n - 1), where r is monthly rate and n is tenure months.</p>
         </div>
         <div class="formula-card">
-          <h3>Remaining Income</h3>
-          <p>Remaining Income = Monthly Income - Monthly Expenses</p>
+          <h3>DTI / FOIR Formula</h3>
+          <p>DTI = (Total Monthly Obligations / Monthly Income) × 100</p>
         </div>
         <div class="formula-card">
-          <h3>Fraud Detection</h3>
-          <p>If income proof is missing, reject immediately.</p>
+          <h3>Minimum Required Income</h3>
+          <p>Minimum Income = Total Obligations / 0.50 (50% max DTI)</p>
+        </div>
+        <div class="formula-card">
+          <h3>Ideal Required Income</h3>
+          <p>Ideal Income = Total Obligations / 0.35 (35% ideal DTI)</p>
         </div>
       </section>
 
       <section class="decision-banner">
         <div>
-          <h2>Final Decision Logic</h2>
+          <h2>Decision Logic (Two-Phase)</h2>
           <p>
-            Approve if income >= Rs 15000, DTI <= 45, defaults == 0,
-            credit history >= 6 months, and existing loans <= 2.
-            Otherwise reject.
+            <strong>Phase 1 - Knockout Rules (Hard Boundaries):</strong> If any knockout rule fails, result is Auto-Reject.<br>
+            <strong>Phase 2 - Capacity Assessment (DTI/FOIR):</strong> If knockouts pass, DTI determines approval tier and interest rate.
           </p>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Risk Level</th>
+                <th>Decision Status</th>
                 <th>Condition</th>
-                <th>Result</th>
+                <th>Next Step</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Low Risk</td>
-                <td>All rules satisfied</td>
-                <td>Approve</td>
+                <td>Auto-Reject</td>
+                <td>Any knockout rule failure (defaults, credit score < 650, income < 15K, etc.)</td>
+                <td>Application rejected immediately</td>
               </tr>
               <tr>
-                <td>Medium Risk</td>
-                <td>Minor issues</td>
-                <td>Medium Risk</td>
+                <td>Reject / Manual Review</td>
+                <td>DTI > 50% (Extreme Risk)</td>
+                <td>Manual underwriting or rejection</td>
               </tr>
               <tr>
-                <td>High Risk</td>
-                <td>Major violations</td>
-                <td>Reject</td>
+                <td>Prime Approval</td>
+                <td>DTI < 35%</td>
+                <td>Best interest rates offered</td>
+              </tr>
+              <tr>
+                <td>Standard Approval</td>
+                <td>DTI 35-45%</td>
+                <td>Normal rates offered</td>
+              </tr>
+              <tr>
+                <td>Borderline Approval</td>
+                <td>DTI 45-50%</td>
+                <td>Higher interest rates applied</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section class="card">
-        <h2>Sample Rules</h2>
-        <pre><code>if income &lt; 15000:
-    reject
 
-if dti &gt; 45:
-    high_risk
-
-if defaults &gt; 1:
-    reject
-
-if credit_history &lt; 6:
-    reject</code></pre>
-      </section>
     </main>
 
     <script type="module" src="script.js"></script>

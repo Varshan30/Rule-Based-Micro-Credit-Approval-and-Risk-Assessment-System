@@ -41,16 +41,16 @@
         </div>
         <div class="hero-stats">
           <div class="stat">
-            <p class="stat-value">10</p>
-            <p class="stat-label">Core Rules</p>
+            <p class="stat-value">650+</p>
+            <p class="stat-label">Min Credit Score</p>
           </div>
           <div class="stat">
-            <p class="stat-value">300-900</p>
-            <p class="stat-label">Credit Score Band</p>
+            <p class="stat-value">₹15K+</p>
+            <p class="stat-label">Min Income</p>
           </div>
           <div class="stat">
-            <p class="stat-value">45%</p>
-            <p class="stat-label">Max DTI Threshold</p>
+            <p class="stat-value">50%</p>
+            <p class="stat-label">Max DTI Limit</p>
           </div>
         </div>
       </div>
@@ -85,21 +85,23 @@
       <section class="home-section split">
         <div class="split-card">
           <h2>Decision Snapshot</h2>
-          <p>Approve when income >= Rs 15000, DTI <= 45, defaults == 0, credit history >= 6 months, and existing loans <= 2.</p>
+          <p><strong>Knockout Phase:</strong> Reject if defaults > 0, credit score < 650, income < ₹15K, job tenure < 6 months, or bounced payments > 1.</p>
+          <p><strong>Capacity Phase:</strong> DTI determines tier (Prime < 35%, Standard 35-45%, Borderline 45-50%, Reject > 50%).</p>
           <div class="pill-row">
-            <span class="pill">Approve</span>
-            <span class="pill">Conditional Approve</span>
-            <span class="pill">High Risk</span>
-            <span class="pill">Reject</span>
+            <span class="pill">Auto-Reject</span>
+            <span class="pill">Prime Approval</span>
+            <span class="pill">Standard Approval</span>
+            <span class="pill">Borderline Approval</span>
           </div>
         </div>
         <div class="split-card">
           <h2>Core Inputs</h2>
           <ul class="list">
-            <li>Monthly income & expenses</li>
-            <li>Existing loans & defaults</li>
-            <li>Credit history duration</li>
-            <li>Employment status & EMI</li>
+            <li>Monthly income & existing EMIs</li>
+            <li>Credit score & job tenure</li>
+            <li>Defaults & bounced payments</li>
+            <li>New loan amount & tenure</li>
+            <li>Interest rate & settlement status</li>
           </ul>
         </div>
       </section>
@@ -107,28 +109,28 @@
       <section class="home-section">
         <div class="section-header">
           <h2>How It Works</h2>
-          <p>From applicant data to explainable decisions in four steps.</p>
+          <p>Two-phase evaluation: knockout rules first, then capacity assessment.</p>
         </div>
         <div class="step-grid">
           <div class="step-card">
             <span class="step-count">01</span>
-            <h3>Capture Inputs</h3>
-            <p>Collect income, expenses, loans, defaults, and EMI details.</p>
+            <h3>Capture Applicant Data</h3>
+            <p>Collect income, credit score, defaults, job tenure, and loan details.</p>
           </div>
           <div class="step-card">
             <span class="step-count">02</span>
-            <h3>Compute DTI</h3>
-            <p>Calculate DTI and remaining income instantly.</p>
+            <h3>Phase 1: Knockout Rules</h3>
+            <p>Check hard boundaries (credit score >= 650, income >= ₹15K, defaults == 0).</p>
           </div>
           <div class="step-card">
             <span class="step-count">03</span>
-            <h3>Score + Risk</h3>
-            <p>Assign credit score and risk category using rules.</p>
+            <h3>Calculate EMI & DTI</h3>
+            <p>Compute proposed EMI and DTI using standard amortization formula.</p>
           </div>
           <div class="step-card">
             <span class="step-count">04</span>
-            <h3>Explain Decision</h3>
-            <p>Display reasons with a final approval outcome.</p>
+            <h3>Phase 2: Capacity Tier</h3>
+            <p>Assign approval tier based on DTI (Prime, Standard, Borderline, or Reject).</p>
           </div>
         </div>
       </section>
