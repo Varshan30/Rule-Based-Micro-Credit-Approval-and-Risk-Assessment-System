@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rule-Based Micro Credit Approval</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand">MicroCredit</div>
+      <div class="nav-links">
+        <a class="colorful-button" href="index.html"><span>Home</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button" href="features.html"><span>Features</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button" href="rules.html"><span>Rules</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button" href="eligibility.html"><span>Eligibility</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button" href="about.html"><span>About</span><span class="btn-icon">↗</span></a>
+      </div>
+      <button class="colorful-button theme-toggle" id="themeToggle" type="button" data-mode="Light">
+        <span>Settings</span><span class="btn-icon">↗</span>
+      </button>
+    </nav>
+    <header class="hero" id="hero">
+      <div class="hero-dot hero-dot-light"></div>
+      <div class="hero-dot hero-dot-dark"></div>
+      <div class="hero-spotlight" id="heroSpotlight"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow">Rule-Based Micro Credit Approval and Risk Assessment System</p>
+        <h1>
+          Fast, transparent approval for micro credit
+          with <span class="highlight">clear rules and risk reasoning</span>.
+        </h1>
+        <p class="lead">
+          Evaluate income, expenses, DTI, defaults, loan history, and EMI
+          affordability to deliver a confident decision in seconds.
+        </p>
+        <div class="hero-actions">
+          <a class="colorful-button" href="eligibility.html"><span>Run Eligibility Check</span><span class="btn-icon">↗</span></a>
+          <a class="colorful-button" href="rules.html"><span>View Rule Summary</span><span class="btn-icon">↗</span></a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <p class="stat-value">10</p>
+            <p class="stat-label">Core Rules</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value">300-900</p>
+            <p class="stat-label">Credit Score Band</p>
+          </div>
+          <div class="stat">
+            <p class="stat-value">45%</p>
+            <p class="stat-label">Max DTI Threshold</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="home-section">
+        <div class="section-header">
+          <h2>Why This Matters</h2>
+          <p>Reduce manual approvals while keeping every decision auditable.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Speed</h3>
+            <p>Instant rule checks replace slow, manual review cycles.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Transparency</h3>
+            <p>Every decision includes clear reasons and rule triggers.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Risk Control</h3>
+            <p>Hard thresholds for DTI, defaults, and credit history.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Consistency</h3>
+            <p>Standardized evaluation across all applicants.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section split">
+        <div class="split-card">
+          <h2>Decision Snapshot</h2>
+          <p>Approve when income >= Rs 15000, DTI <= 45, defaults == 0, credit history >= 6 months, and existing loans <= 2.</p>
+          <div class="pill-row">
+            <span class="pill">Approve</span>
+            <span class="pill">Conditional Approve</span>
+            <span class="pill">High Risk</span>
+            <span class="pill">Reject</span>
+          </div>
+        </div>
+        <div class="split-card">
+          <h2>Core Inputs</h2>
+          <ul class="list">
+            <li>Monthly income & expenses</li>
+            <li>Existing loans & defaults</li>
+            <li>Credit history duration</li>
+            <li>Employment status & EMI</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <div class="section-header">
+          <h2>How It Works</h2>
+          <p>From applicant data to explainable decisions in four steps.</p>
+        </div>
+        <div class="step-grid">
+          <div class="step-card">
+            <span class="step-count">01</span>
+            <h3>Capture Inputs</h3>
+            <p>Collect income, expenses, loans, defaults, and EMI details.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-count">02</span>
+            <h3>Compute DTI</h3>
+            <p>Calculate DTI and remaining income instantly.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-count">03</span>
+            <h3>Score + Risk</h3>
+            <p>Assign credit score and risk category using rules.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-count">04</span>
+            <h3>Explain Decision</h3>
+            <p>Display reasons with a final approval outcome.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-cta">
+        <div>
+          <h2>Ready to test an applicant?</h2>
+          <p>Use the eligibility checker to see score, risk, and reasons.</p>
+        </div>
+        <a class="colorful-button" href="eligibility.html"><span>Start Eligibility Check</span><span class="btn-icon">↗</span></a>
+      </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

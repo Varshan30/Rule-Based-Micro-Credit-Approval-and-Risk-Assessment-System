@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About | Micro Credit Approval</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand">MicroCredit</div>
+      <div class="nav-links">
+        <a class="colorful-button" href="index.html"><span>Home</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button" href="features.html"><span>Features</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button" href="rules.html"><span>Rules</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button" href="eligibility.html"><span>Eligibility</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button active" href="about.html"><span>About</span><span class="btn-icon">↗</span></a>
+      </div>
+      <button class="colorful-button theme-toggle" id="themeToggle" type="button" data-mode="Light">
+        <span>Settings</span><span class="btn-icon">↗</span>
+      </button>
+    </nav>
+
+    <header class="page-header">
+      <div class="feature-pill">
+        <span class="feature-pill-tag">About the Project</span>
+        <span class="feature-pill-text">Rule-based micro credit approval for faster, explainable decisions.</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <h2>Expected Outcome</h2>
+        <ul class="list">
+          <li>Automate loan approval decisions.</li>
+          <li>Improve transparency with explainable reasons.</li>
+          <li>Reduce approval time and manual work.</li>
+          <li>Minimize financial risk with consistent rules.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Technology Suggestions</h2>
+        <div class="grid">
+          <div class="mini-card">
+            <h3>Frontend</h3>
+            <p>HTML, CSS, JavaScript</p>
+          </div>
+          <div class="mini-card">
+            <h3>Backend</h3>
+            <p>Python Flask</p>
+          </div>
+          <div class="mini-card">
+            <h3>Database</h3>
+            <p>SQLite or MySQL</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Sample Output</h2>
+        <pre><code>{
+  "credit_score": 720,
+  "dti": "32%",
+  "risk": "Medium Risk",
+  "decision": "Conditional Approval",
+  "reasons": [
+    "Moderate DTI",
+    "Existing active loan"
+  ]
+}</code></pre>
+      </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

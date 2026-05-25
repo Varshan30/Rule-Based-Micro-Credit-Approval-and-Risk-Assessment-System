@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eligibility | Micro Credit Approval</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand">MicroCredit</div>
+      <div class="nav-links">
+        <a class="colorful-button" href="index.html"><span>Home</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button" href="features.html"><span>Features</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button" href="rules.html"><span>Rules</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button active" href="eligibility.html"><span>Eligibility</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button" href="about.html"><span>About</span><span class="btn-icon">↗</span></a>
+      </div>
+      <button class="colorful-button theme-toggle" id="themeToggle" type="button" data-mode="Light">
+        <span>Settings</span><span class="btn-icon">↗</span>
+      </button>
+    </nav>
+
+    <header class="page-header">
+      <div class="feature-pill">
+        <span class="feature-pill-tag">Eligibility Check</span>
+        <span class="feature-pill-text">Enter applicant details to calculate DTI, risk, and final decision.</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <div class="eligibility-head">
+          <div>
+            <h2>Run an Eligibility Check</h2>
+            <p>Enter applicant details to generate DTI, score, risk, and final decision.</p>
+          </div>
+          <div class="eligibility-badges">
+            <span class="pill">Fast</span>
+            <span class="pill">Explainable</span>
+            <span class="pill">Rule-Based</span>
+          </div>
+        </div>
+        <div class="eligibility-stats">
+          <div>
+            <p class="label">Income Threshold</p>
+            <p class="value">Rs 15000+</p>
+          </div>
+          <div>
+            <p class="label">Max DTI</p>
+            <p class="value">45%</p>
+          </div>
+          <div>
+            <p class="label">Min Credit History</p>
+            <p class="value">6 months</p>
+          </div>
+        </div>
+        <form id="creditForm" class="form">
+          <div class="form-alert" id="formAlert" aria-live="polite"></div>
+          <div class="form-grid">
+            <label>
+              Full Name
+              <input type="text" name="fullName" required />
+              <span class="help-text" data-field="fullName"></span>
+            </label>
+            <label>
+              Monthly Income (Rs)
+              <input type="number" name="income" min="0" required />
+              <span class="help-text" data-field="income"></span>
+            </label>
+            <label>
+              Monthly Expenses (Rs)
+              <input type="number" name="expenses" min="0" required />
+              <span class="help-text" data-field="expenses"></span>
+            </label>
+            <label>
+              Existing Loans (count)
+              <input type="number" name="existingLoans" min="0" required />
+              <span class="help-text" data-field="existingLoans"></span>
+            </label>
+            <label>
+              Credit History (months)
+              <input type="number" name="creditHistory" min="0" required />
+              <span class="help-text" data-field="creditHistory"></span>
+            </label>
+            <label>
+              Defaults (count)
+              <input type="number" name="defaults" min="0" required />
+              <span class="help-text" data-field="defaults"></span>
+            </label>
+            <label>
+              Employment Status
+              <select name="employment" required>
+                <option value="employed">Employed</option>
+                <option value="unemployed">Unemployed</option>
+              </select>
+              <span class="help-text" data-field="employment"></span>
+            </label>
+            <label>
+              EMI Amount (Rs)
+              <input type="number" name="emi" min="0" required />
+              <span class="help-text" data-field="emi"></span>
+            </label>
+            <label>
+              Age (years)
+              <input type="number" name="age" min="0" required />
+              <span class="help-text" data-field="age"></span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="incomeProof" checked />
+              Income Proof Available
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="colorful-button" type="submit"><span>Calculate Decision</span><span class="btn-icon">↗</span></button>
+            <button class="colorful-button outline" type="reset"><span>Clear Form</span><span class="btn-icon">↗</span></button>
+          </div>
+        </form>
+
+        <div class="lookup-card">
+          <div>
+            <h3>Find Applicant by Name</h3>
+            <p>Lookup the latest score and decision stored in Firestore.</p>
+          </div>
+          <div class="lookup-actions">
+            <input type="text" id="lookupName" placeholder="Enter full name" />
+            <button class="colorful-button" id="lookupBtn" type="button"><span>Find</span><span class="btn-icon">↗</span></button>
+          </div>
+          <div class="lookup-result" id="lookupResult">No search yet.</div>
+        </div>
+
+        <div class="output" id="output">
+          <div class="output-grid">
+            <div>
+              <p class="label">DTI</p>
+              <p class="value" id="dtiValue">-</p>
+            </div>
+            <div>
+              <p class="label">Credit Score</p>
+              <p class="value" id="scoreValue">-</p>
+            </div>
+            <div>
+              <p class="label">Risk Category</p>
+              <p class="value" id="riskValue">-</p>
+            </div>
+            <div>
+              <p class="label">Score Decision</p>
+              <p class="value" id="scoreDecision">-</p>
+            </div>
+            <div>
+              <p class="label">Final Decision</p>
+              <p class="value" id="finalDecision">-</p>
+            </div>
+          </div>
+          <div>
+            <p class="label">Reasons</p>
+            <ul class="list" id="reasonList"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rules | Micro Credit Approval</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand">MicroCredit</div>
+      <div class="nav-links">
+        <a class="colorful-button" href="index.html"><span>Home</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button" href="features.html"><span>Features</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button active" href="rules.html"><span>Rules</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button" href="eligibility.html"><span>Eligibility</span><span class="btn-icon">↗</span></a>
+        <a class="colorful-button" href="about.html"><span>About</span><span class="btn-icon">↗</span></a>
+      </div>
+      <button class="colorful-button theme-toggle" id="themeToggle" type="button" data-mode="Light">
+        <span>Settings</span><span class="btn-icon">↗</span>
+      </button>
+    </nav>
+
+    <header class="page-header">
+      <div class="feature-pill">
+        <span class="feature-pill-tag">Rules & Formulas</span>
+        <span class="feature-pill-text">All thresholds, formulas, and decision logic in one place.</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="rule-hero">
+        <div>
+          <h2>Approval Rules at a Glance</h2>
+          <p>Clear thresholds make every decision fast, consistent, and auditable.</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Income</span>
+          <span class="pill">DTI</span>
+          <span class="pill">Defaults</span>
+          <span class="pill">Loans</span>
+          <span class="pill">History</span>
+        </div>
+      </section>
+
+      <section class="rule-grid">
+        <article class="rule-card">
+          <h3>Minimum Income</h3>
+          <p>Income >= Rs 15000 per month.</p>
+        </article>
+        <article class="rule-card">
+          <h3>DTI Rule</h3>
+          <p>DTI <= 45% to ensure affordability.</p>
+        </article>
+        <article class="rule-card">
+          <h3>Existing Loans</h3>
+          <p>Existing loans <= 2.</p>
+        </article>
+        <article class="rule-card">
+          <h3>Default History</h3>
+          <p>Defaults == 0.</p>
+        </article>
+        <article class="rule-card">
+          <h3>Credit History</h3>
+          <p>Credit history >= 6 months.</p>
+        </article>
+        <article class="rule-card">
+          <h3>Savings Rule</h3>
+          <p>Savings = Income - Expenses.</p>
+        </article>
+        <article class="rule-card">
+          <h3>Employment Status</h3>
+          <p>Applicant must be employed.</p>
+        </article>
+        <article class="rule-card">
+          <h3>EMI Affordability</h3>
+          <p>Remaining income >= EMI.</p>
+        </article>
+        <article class="rule-card">
+          <h3>Age Rule</h3>
+          <p>Age between 21 and 60.</p>
+        </article>
+        <article class="rule-card">
+          <h3>Credit Score Rule</h3>
+          <p>Score >= 750 = Approve.</p>
+        </article>
+      </section>
+
+      <section class="formula-grid">
+        <div class="formula-card">
+          <h3>DTI Formula</h3>
+          <p>DTI = (Monthly Expenses / Monthly Income) x 100</p>
+        </div>
+        <div class="formula-card">
+          <h3>Remaining Income</h3>
+          <p>Remaining Income = Monthly Income - Monthly Expenses</p>
+        </div>
+        <div class="formula-card">
+          <h3>Fraud Detection</h3>
+          <p>If income proof is missing, reject immediately.</p>
+        </div>
+      </section>
+
+      <section class="decision-banner">
+        <div>
+          <h2>Final Decision Logic</h2>
+          <p>
+            Approve if income >= Rs 15000, DTI <= 45, defaults == 0,
+            credit history >= 6 months, and existing loans <= 2.
+            Otherwise reject.
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Risk Level</th>
+                <th>Condition</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Low Risk</td>
+                <td>All rules satisfied</td>
+                <td>Approve</td>
+              </tr>
+              <tr>
+                <td>Medium Risk</td>
+                <td>Minor issues</td>
+                <td>Medium Risk</td>
+              </tr>
+              <tr>
+                <td>High Risk</td>
+                <td>Major violations</td>
+                <td>Reject</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Sample Rules</h2>
+        <pre><code>if income &lt; 15000:
+    reject
+
+if dti &gt; 45:
+    high_risk
+
+if defaults &gt; 1:
+    reject
+
+if credit_history &lt; 6:
+    reject</code></pre>
+      </section>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
